@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boundary – Cricket Ticket Booking</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2efe6;--surface:#fffdf7;--ink:#14261c;--muted:#5d6b61;--line:#d8d3c4;--turf:#1f5a3f;--turf-ink:#fff;--leather:#a8281f;--taken:#cfcab9;--sel:#a8281f;--free:#cfe3d4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a14;--surface:#172a20;--ink:#eef2ea;--muted:#9fb0a4;--line:#2c4436;--turf:#4fae80;--turf-ink:#0b1a12;--leather:#e0584d;--taken:#2a3a30;--sel:#e0584d;--free:#2d5a42;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a14;--surface:#172a20;--ink:#eef2ea;--muted:#9fb0a4;--line:#2c4436;--turf:#4fae80;--turf-ink:#0b1a12;--leather:#e0584d;--taken:#2a3a30;--sel:#e0584d;--free:#2d5a42;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif;margin:0;line-height:1.05;letter-spacing:.01em}
+header{background:var(--turf);color:var(--turf-ink);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{font-size:30px;font-weight:800;cursor:pointer}
+nav button{background:transparent;color:inherit;border:1.5px solid currentColor;border-radius:99px;padding:6px 14px;font:600 14px Barlow,sans-serif;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+.lead{color:var(--muted);margin:6px 0 22px;max-width:60ch}
+.match{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.match h2{font-size:30px;font-weight:700}
+.match h2 span{color:var(--leather);font-size:20px;padding:0 6px}
+.meta{color:var(--muted);font-size:15px}
+.tag{display:inline-block;background:var(--free);border-radius:4px;padding:1px 8px;font-size:13px;font-weight:600;margin-right:6px}
+.btn{background:var(--leather);color:#fff;border:0;border-radius:8px;padding:11px 20px;font:700 17px 'Barlow Condensed',sans-serif;letter-spacing:.03em;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+:focus-visible{outline:3px solid var(--leather);outline-offset:2px}
+.back{background:none;border:0;color:var(--turf);font:600 15px Barlow;cursor:pointer;padding:0 0 12px}
+.stands{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.stand{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;font:600 15px Barlow;text-align:left}
+.stand b{display:block;font:700 18px 'Barlow Condensed',sans-serif}
+.stand.on{border-color:var(--turf);box-shadow:inset 0 0 0 1.5px var(--turf)}
+.ground{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 10px;overflow-x:auto}
+.pitch{height:26px;width:140px;margin:0 auto 18px;border-radius:99px;background:var(--free);text-align:center;font-size:12px;line-height:26px;color:var(--muted)}
+.row{display:flex;gap:6px;justify-content:center;align-items:center;margin-bottom:6px}
+.row i{width:20px;font-style:normal;font-size:12px;color:var(--muted)}
+.seat{width:30px;height:30px;border-radius:7px 7px 3px 3px;border:0;background:var(--free);color:var(--ink);font:600 11px Barlow;cursor:pointer;flex:none}
+.seat.taken{background:var(--taken);cursor:not-allowed;text-decoration:line-through;color:var(--muted)}
+.seat.sel{background:var(--sel);color:#fff}
+.legend{display:flex;gap:16px;justify-content:center;font-size:13px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.bar{position:sticky;bottom:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-top:16px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bar b{font:800 26px 'Barlow Condensed',sans-serif}
+form,.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;font:500 16px Barlow;background:var(--bg);color:var(--ink)}
+.err{color:var(--leather);font-size:14px;min-height:20px;margin-top:6px}
+.sum{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+.stub{display:grid;grid-template-columns:1fr auto;background:var(--surface);border:1.5px solid var(--ink);border-radius:12px;margin-bottom:16px;position:relative;overflow:hidden}
+.stub .main{padding:18px 20px}
+.stub .side{padding:18px 16px;border-left:2px dashed var(--ink);text-align:center;min-width:120px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.stub:before,.stub:after{content:"";position:absolute;right:104px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink)}
+.stub:before{top:-11px}.stub:after{bottom:-11px}
+.stub h2{font-size:32px;font-weight:800;color:var(--turf)}
+.big{font:800 30px 'Barlow Condensed',sans-serif;color:var(--leather)}
+.bars{height:42px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 13px);margin-top:6px}
+.pm{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;font:500 16px Barlow;background:var(--bg);color:var(--ink)}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+@media(max-width:560px){.match{grid-template-columns:1fr}.stub{grid-template-columns:1fr}.stub .side{border-left:0;border-top:2px dashed var(--ink)}.stub:before,.stub:after{display:none}.seat{width:26px;height:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><h1 onclick="go('home')" tabindex="0">Boundary</h1><nav><button onclick="go('mine')">My tickets</button></nav></header>
+<main id="app"></main>
+<script>
+var MATCHES=[
+{id:'m1',a:'Chennai Lions',b:'Mumbai Mariners',venue:'Riverside Stadium',city:'Chennai',date:'2026-12-19T19:30',fmt:'T20'},
+{id:'m2',a:'Delhi Dynamos',b:'Kolkata Knights',venue:'Eden Gardens Arena',city:'Kolkata',date:'2026-12-26T14:00',fmt:'ODI'},
+{id:'m3',a:'Bengaluru Bulls',b:'Hyderabad Hawks',venue:'Garden City Ground',city:'Bengaluru',date:'2027-01-03T19:00',fmt:'T20'},
+{id:'m4',a:'India A',b:'Australia A',venue:'Sunrise Oval',city:'Visakhapatnam',date:'2027-01-10T09:30',fmt:'Test, Day 1'}];
+var STANDS=[{n:'Pavilion',p:3500},{n:'Club House',p:2200},{n:'Lower Stand',p:1200},{n:'Upper Stand',p:600}];
+var ROWS='ABCDEF'.split(''),COLS=10,MAXSEATS=6;
+var S={view:'home',m:null,st:0,sel:[],name:'',phone:'',err:'',tix:null,pm:'upi',f:{},proc:false};
+var mem={};
+function load(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return mem[k]||null}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){mem[k]=v}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function inr(n){return '₹'+n.toLocaleString('en-IN')}
+function fmtDate(d){var x=new Date(d);return x.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+', '+x.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}
+function match(id){return MATCHES.filter(function(m){return m.id===id})[0]}
+function hash(s){var h=7;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function booked(mid,si){var out={};ROWS.forEach(function(r,ri){for(var c=1;c<=COLS;c++){var id=r+c;if(hash(mid+si+id)%100<28)out[id]=1}});
+(load('bookings')||[]).forEach(function(b){if(b.mid===mid&&b.st===si)b.seats.forEach(function(s){out[s]=1})});return out}
+function go(v){S.view=v;S.err='';window.scrollTo(0,0);render()}
+function pick(id){S.m=id;S.st=0;S.sel=[];go('seats')}
+function setStand(i){S.st=i;S.sel=[];render()}
+function toggle(id){var i=S.sel.indexOf(id);if(i>-1)S.sel.splice(i,1);else if(S.sel.length<MAXSEATS)S.sel.push(id);else S.err='You can book up to '+MAXSEATS+' seats at once.';render()}
+function total(){return S.sel.length*STANDS[S.st].p}
+function pay(e){e.preventDefault();
+var n=document.getElementById('nm').value.trim(),p=document.getElementById('ph').value.trim();S.name=n;S.phone=p;
+if(n.length<2){S.err='Enter your full name.';return render()}
+if(!/^[6-9]\d{9}$/.test(p)){S.err='Enter a valid 10-digit mobile number.';return render()}
+S.pm='upi';S.f={};go('payment')}
+function luhn(n){var s=0,d=false;for(var i=n.length-1;i>=0;i--){var x=+n[i];if(d){x*=2;if(x>9)x-=9}s+=x;d=!d}return s%10===0}
+function setPm(m){S.pm=m;S.err='';render()}
+function val(id){var e=document.getElementById(id);return e?e.value.trim():''}
+function payNow(e){e.preventDefault();if(S.proc)return;
+S.f={upi:val('upi'),cn:val('cn'),ex:val('ex'),cv:val('cv'),cnm:val('cnm'),bank:val('bank')};var f=S.f,label='';
+if(S.pm==='upi'){if(!/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(f.upi)){S.err='Enter a valid UPI ID, like name@bank.';return render()}label='UPI '+f.upi}
+else if(S.pm==='card'){var cn=f.cn.replace(/\s/g,''),mm=/^(\d{2})\/(\d{2})$/.exec(f.ex);
+if(!/^\d{13,19}$/.test(cn)||!luhn(cn)){S.err='Card number is not valid.';return render()}
+if(!mm||+mm[1]<1||+mm[1]>12||new Date(2000+(+mm[2]),+mm[1],1)<=new Date()){S.err='Enter a valid expiry date as MM/YY.';return render()}
+if(!/^\d{3,4}$/.test(f.cv)){S.err='Enter the 3 or 4 digit CVV.';return render()}
+if(f.cnm.length<2){S.err='Enter the name on the card.';return render()}
+label='Card ending '+cn.slice(-4)}
+else{if(!f.bank){S.err='Choose your bank.';return render()}label='Net banking, '+f.bank}
+var tk=booked(S.m,S.st),clash=S.sel.filter(function(x){return tk[x]});
+if(clash.length){S.sel=[];S.err='Some seats were just sold. Please choose again.';return go('seats')}
+S.proc=true;S.err='';render();
+setTimeout(function(){var id='BND'+Math.random().toString(36).slice(2,8).toUpperCase();
+var t={id:id,mid:S.m,st:S.st,seats:S.sel.slice().sort(),name:S.name,phone:S.phone,amount:total()+Math.round(total()*0.05),pay:label,at:Date.now()};
+var all=load('bookings')||[];all.push(t);save('bookings',all);S.tix=t;S.sel=[];S.f={};S.proc=false;go('ticket')},1800)}
+function stub(t){var m=match(t.mid);return '<div class="stub"><div class="main"><div class="meta">'+esc(m.fmt)+' · '+esc(m.venue)+', '+esc(m.city)+'</div><h2>'+esc(m.a)+' vs '+esc(m.b)+'</h2><div>'+fmtDate(m.date)+'</div><p style="margin:10px 0 0"><b>'+esc(STANDS[t.st].n)+'</b> – seats '+esc(t.seats.join(', '))+'<br><span class="meta">'+esc(t.name)+' · '+esc(t.phone)+'</span></p></div><div class="side"><div class="meta">Booking ID</div><div class="big">'+esc(t.id)+'</div><div class="meta">Paid '+inr(t.amount)+'</div><div class="meta">'+esc(t.pay||'')+'</div><div class="bars"></div></div></div>'}
+function render(){var a=document.getElementById('app'),h='';
+if(S.view==='home'){h='<h1 style="font-size:46px;font-weight:800">Upcoming matches</h1><p class="lead">Pick a match, choose your seats, and get your ticket in under a minute.</p>';
+MATCHES.forEach(function(m){h+='<div class="match"><div><h2>'+esc(m.a)+'<span>vs</span>'+esc(m.b)+'</h2><div class="meta"><span class="tag">'+esc(m.fmt)+'</span>'+fmtDate(m.date)+'</div><div class="meta">'+esc(m.venue)+', '+esc(m.city)+' · from '+inr(STANDS[3].p)+'</div></div><button class="btn" onclick="pick(\''+m.id+'\')">Book seats</button></div>'})}
+else if(S.view==='seats'){var m=match(S.m),tk=booked(S.m,S.st);
+h='<button class="back" onclick="go(\'home\')">‹ All matches</button><h1 style="font-size:38px;font-weight:800">'+esc(m.a)+' vs '+esc(m.b)+'</h1><div class="meta">'+fmtDate(m.date)+' · '+esc(m.venue)+'</div><div class="stands" role="group" aria-label="Choose a stand">';
+STANDS.forEach(function(s,i){h+='<button class="stand'+(i===S.st?' on':'')+'" onclick="setStand('+i+')"><b>'+esc(s.n)+'</b>'+inr(s.p)+' per seat</button>'});
+h+='</div><div class="ground"><div class="pitch">Pitch</div>';
+ROWS.forEach(function(r){h+='<div class="row"><i>'+r+'</i>';for(var c=1;c<=COLS;c++){var id=r+c,t=tk[id],on=S.sel.indexOf(id)>-1;
+h+='<button class="seat'+(t?' taken':'')+(on?' sel':'')+'" '+(t?'disabled ':'')+'aria-label="Seat '+id+(t?', sold':'')+'" aria-pressed="'+on+'" onclick="toggle(\''+id+'\')">'+c+'</button>'}h+='</div>'});
+h+='<div class="legend"><span style="--c:var(--free)">Available</span><span style="--c:var(--sel)">Your pick</span><span style="--c:var(--taken)">Sold</span></div></div><div class="err" role="alert">'+esc(S.err)+'</div>';
+h+='<div class="bar"><div>'+(S.sel.length?S.sel.length+' seat'+(S.sel.length>1?'s':'')+': '+esc(S.sel.join(', ')):'Tap seats to select (max '+MAXSEATS+')')+'<br><b>'+inr(total())+'</b></div><button class="btn" '+(S.sel.length?'':'disabled ')+'onclick="go(\'pay\')">Continue</button></div>'}
+else if(S.view==='pay'){var m=match(S.m),sub=total(),fee=Math.round(sub*0.05);
+h='<button class="back" onclick="go(\'seats\')">‹ Change seats</button><h1 style="font-size:38px;font-weight:800">Your details</h1><p class="lead">Your ticket is issued under this name.</p><div class="card" style="margin-bottom:16px"><div class="sum"><span>'+esc(m.a)+' vs '+esc(m.b)+'</span><span>'+esc(STANDS[S.st].n)+'</span></div><div class="sum"><span>Seats '+esc(S.sel.join(', '))+'</span><span>'+inr(sub)+'</span></div><div class="sum"><span>Booking fee (5%)</span><span>'+inr(fee)+'</span></div><div class="sum"><b>Total</b><b>'+inr(sub+fee)+'</b></div></div>';
+h+='<form onsubmit="pay(event)" novalidate><label for="nm">Full name</label><input id="nm" autocomplete="name" value="'+esc(S.name)+'"><label for="ph">Mobile number</label><input id="ph" inputmode="numeric" maxlength="10" autocomplete="tel" value="'+esc(S.phone)+'"><div class="err" role="alert">'+esc(S.err)+'</div><button class="btn" style="width:100%;margin-top:8px">Continue to payment</button></form>'}
+else if(S.view==='payment'){var amt=total()+Math.round(total()*0.05),f=S.f||{};
+h='<button class="back" onclick="go(\'pay\')">‹ Edit details</button><h1 style="font-size:38px;font-weight:800">Payment</h1><p class="lead">Total to pay: <b>'+inr(amt)+'</b>. Seats are confirmed once payment succeeds.</p><div class="pm">';
+[['upi','UPI'],['card','Card'],['nb','Net banking']].forEach(function(x){h+='<button type="button" class="stand'+(S.pm===x[0]?' on':'')+'" onclick="setPm(\''+x[0]+'\')"><b>'+x[1]+'</b></button>'});
+h+='</div><form onsubmit="payNow(event)" novalidate>';
+if(S.pm==='upi')h+='<label for="upi">UPI ID</label><input id="upi" placeholder="name@bank" autocapitalize="off" value="'+esc(f.upi||'')+'">';
+else if(S.pm==='card')h+='<label for="cn">Card number</label><input id="cn" inputmode="numeric" maxlength="23" autocomplete="cc-number" placeholder="4242 4242 4242 4242" value="'+esc(f.cn||'')+'"><div class="two"><div><label for="ex">Expiry (MM/YY)</label><input id="ex" maxlength="5" autocomplete="cc-exp" placeholder="08/29" value="'+esc(f.ex||'')+'"></div><div><label for="cv">CVV</label><input id="cv" type="password" inputmode="numeric" maxlength="4" autocomplete="cc-csc" value="'+esc(f.cv||'')+'"></div></div><label for="cnm">Name on card</label><input id="cnm" autocomplete="cc-name" value="'+esc(f.cnm||'')+'">';
+else{h+='<label for="bank">Your bank</label><select id="bank"><option value="">Choose a bank</option>';['State Bank of India','HDFC Bank','ICICI Bank','Axis Bank','Indian Bank'].forEach(function(b){h+='<option'+(f.bank===b?' selected':'')+'>'+b+'</option>'});h+='</select>'}
+h+='<div class="err" role="alert">'+esc(S.err)+'</div><button class="btn" style="width:100%"'+(S.proc?' disabled':'')+'>'+(S.proc?'Processing payment…':'Pay '+inr(amt))+'</button><p class="meta">Demo mode: no real money moves. Test card 4242 4242 4242 4242, any future expiry, any CVV.</p></form>'}
+else if(S.view==='ticket'){h='<h1 style="font-size:38px;font-weight:800">Booking confirmed</h1><p class="lead">Show this ticket at the gate. It is also saved under My tickets.</p>'+stub(S.tix)+'<button class="btn alt" onclick="go(\'home\')">Book another match</button>'}
+else if(S.view==='mine'){var all=(load('bookings')||[]).slice().reverse();h='<h1 style="font-size:38px;font-weight:800">My tickets</h1><p class="lead"></p>';
+if(!all.length)h+='<div class="empty">No tickets yet. Pick a match to book your first seats.<br><br><button class="btn" onclick="go(\'home\')">See matches</button></div>';
+all.forEach(function(t){h+=stub(t)})}
+a.innerHTML=h}
+render();
+</script>
+</body>
+</html>
